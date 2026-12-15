@@ -2,7 +2,7 @@ name: Hamdore for Apple Silicon
 on:
   push:
     branches: [main]
-    paths: ['macos/version.txt']
+    paths: ['macos/version.txt', 'macos/build.sh', 'macos/main.swift']
   workflow_dispatch:
 permissions:
   contents: write

@@ -22,7 +22,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
 PLIST
 plutil -lint "$app/Contents/Info.plist"
 swiftc -swift-version 5 -O -target arm64-apple-macos14.0 macos/main.swift -o "$app/Contents/MacOS/Hamdore"
-lipo -verify_arch arm64 "$app/Contents/MacOS/Hamdore"
+lipo "$app/Contents/MacOS/Hamdore" -verify_arch arm64
 codesign --force --sign - "$app"
 codesign --verify --strict --verbose "$app"
 "$app/Contents/MacOS/Hamdore" --self-test
