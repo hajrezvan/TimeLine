@@ -190,7 +190,7 @@ async function browseFolder(button){
 function project(rename=false,i=db.current){
  const x=db.projects[i],home=document.body.classList.contains('home')
  if(rename&&x.offline)return alert('فایل پروژه در دسترس نیست.')
- modal(rename?'تغییر نام پروژه':'پروژهٔ جدید',input('نام پروژه','name',rename?x.name:'')+(rename?(x.external?'<small dir="ltr">'+esc(x.external)+'</small>':''):`<label for="location">محل ذخیرهٔ پروژه</label><div class="flex folder"><input required id="location" name="location" dir="ltr" placeholder="D:&#92;Research">${btn('folder-open','انتخاب پوشه','browseFolder(this)')}</div><small>فایل پروژه همراه تصاویر در این پوشه ذخیره می‌شود.</small>`),async f=>{
+ modal(rename?'تغییر نام پروژه':'پروژهٔ جدید',input('نام پروژه','name',rename?x.name:'')+(rename?(x.external?'<small dir="ltr">'+esc(x.external)+'</small>':''):`<label for="location">محل ذخیرهٔ پروژه</label><div class="flex folder"><input required id="location" name="location" dir="ltr" placeholder="مسیر کامل پوشه">${btn('folder-open','انتخاب پوشه','browseFolder(this)')}</div><small>فایل پروژه همراه تصاویر در این پوشه ذخیره می‌شود.</small>`),async f=>{
  const before=x?.name,index=rename?i:db.projects.length
  const form=$('dialog form')
  if(form.dataset.busy)return false
@@ -209,6 +209,7 @@ function project(rename=false,i=db.current){
 function files(){modal('پرونده‌های پژوهش','<div class="files">'+btn("house","صفحهٔ شروع","showHome()")+db.projects.map((x,i)=>btn('folder',esc(x.name),'choose('+i+');finish()',x===p?'primary':'')).join('')+btn('folder-plus','پروژه جدید','project()')+btn('pencil','تغییر نام پروژه جاری','project(true)')+'<hr>'+btn('download','پشتیبان کامل JSON با تصاویر','download(false)')+btn('file-text','گزارش متنی برای ChatGPT','download(true)')+btn('upload','بازیابی JSON به عنوان پروژه جدید', "$('#importer').click()")+'</div>')}
 function download(txt){
 let data=[p.name+(p.sample?' (نمونه فرضی)':''),'همه سال‌ها هجری شمسی هستند. سن تقریبی در سال '+fa(year),...p.people.map(x=>[x.name,'تولد '+x.birth,x.death?'درگذشت '+x.death:'',age(x),x.note,x.source].filter(Boolean).join(' | ')),...p.records.slice().sort((a,b)=>a.a-b.a).map(r=>[range(r),r.kind,r.title,names(r),r.note,r.source].filter(Boolean).join(' | '))].join('\n')
+if(window.macExport)return window.macExport(p.name+(txt?'.txt':'.json'),txt?data:JSON.stringify({...p,external:undefined,calendar:'Solar Hijri'},null,2))
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt?data:JSON.stringify({...p,external:undefined,calendar:'Solar Hijri'},null,2)],{type:txt?'text/plain':'application/json'}));a.download=p.name+(txt?'.txt':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 $('#importer').onchange=async e=>{
@@ -361,5 +362,3 @@ document.addEventListener('pointerdown',e=>{
  }
  button.onpointerup=button.onpointercancel=button.onlostpointercapture=end
 })
-
-
