@@ -1,0 +1,13 @@
+node_modules/
+research*.json
+research.tmp
+verify/
+*.png
+desktop/sdk/
+desktop/sdk.zip
+desktop/Hamdore.ico
+dist/
+*.hamdore.json
+*.tmp
+.env*
+*.log
